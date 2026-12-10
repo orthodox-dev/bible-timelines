@@ -1,0 +1,20 @@
+People named in the Protestant canon come from Theographic Bible Metadata
+by Robert Rouse, used under CC BY-SA 4.0.
+https://github.com/robertrouse/theographic-bible-metadata
+
+Changes to that data in this project:
+- God and the Holy Spirit are not drawn as nodes in the human family tree.
+- The Twelve follow the Gospel list (Matthew 10:2-4), including James the son
+  of Zebedee. The source group list had substituted James the brother of Jesus.
+- James, Joses, Simon, and Jude are drawn as kin of Jesus, not as children of
+  Mary, following the Coptic teaching that she remained a virgin.
+- Joseph is drawn as the husband of Mary and guardian of Jesus, not as the
+  father who begat him (Matthew 1:16, 18-25).
+- Named people from the Coptic deuterocanon were added. Their English names
+  follow the public-domain King James Apocrypha. The Coptic Church reads those
+  books from the Septuagint, so a few spellings differ.
+
+Verse sentences from the Protestant books and the King James Apocrypha are
+public domain.
+
+This adapted dataset is shared under CC BY-SA 4.0.
