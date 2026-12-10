@@ -1,5 +1,6 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { drawTree, hitTest, type Camera } from "./draw";
+import { floodYear } from "./eras";
 import { yearToX } from "./layout";
 import { personOnSpine } from "./model";
 import type { World } from "./types";
@@ -104,6 +105,12 @@ export function TreeCanvas({
           if (!landed && current.eraGen > before + 0.05 && current.eraGen <= next && current.eraGen <= end) {
             next = current.eraGen;
             holdRef.current = Math.max(0.7, pauseRef.current ? dwellRef.current : 0.7);
+            landed = true;
+          }
+          const flood = floodYear(current);
+          if (!landed && flood > before + 0.05 && flood <= next && flood <= end) {
+            next = flood;
+            holdRef.current = 1.6;
             landed = true;
           }
           if (next >= end) {
@@ -304,7 +311,8 @@ function focusAt(world: World, year: number): { x: number; y: number } {
 function zoomFor(year: number, start: number, end: number): number {
   const span = Math.max(1, end - start);
   const t = Math.max(0, Math.min(1, (year - start) / span));
-  return 0.4 + Math.sin(t * Math.PI) * 0.06;
+  const opening = Math.exp(-Math.max(0, year - start) / 420);
+  return 0.36 + Math.sin(t * Math.PI) * 0.05 + opening * 0.14;
 }
 
 function bounds(world: World, lineOnly: boolean) {
